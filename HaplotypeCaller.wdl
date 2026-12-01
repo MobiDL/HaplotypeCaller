@@ -25,22 +25,22 @@ workflow HaplotypeCaller {
 		File bed
 		Int LowCoverage = 30
 		
-		Array[Pair[String, String]] filtersINDELs = [
-			("LowQualByDepth", "QD < 2.0"),
-			("FSStrandBias", "FS > 200.0"),
-			("LowreadPosRankSum", "ReadPosRankSum < -5.0"),
-			("SORStrandBias", "SOR > 10.0"),
-			("LowCoverage", "DP < ~{LowCoverage}")
-		]
-		Array[Pair[String, String]] filtersSNPs = [
-			("LowQualByDepth", "QD < 2.0"),
-			("FSStrandBias", "FS > 60.0"),
-			("LowMappingQuality", "MQ < 40.0"),
-			("LowMappingQualityRankSum", "MQRankSum < -3.0"),
-			("LowreadPosRankSum", "ReadPosRankSum < -4.0"),
-			("SORStrandBias", "SOR > 3.0"),
-			("LowCoverage", "DP < ~{LowCoverage}")
-		]
+		Map[String, String] filtersINDELs = {
+			"LowQualByDepth": "QD < 2.0",
+			"FSStrandBias": "FS > 200.0",
+			"LowreadPosRankSum": "ReadPosRankSum < -5.0",
+			"SORStrandBias": "SOR > 10.0",
+			"LowCoverage": "DP < " + LowCoverage,
+		}
+		Map[String, String] filtersSNPs = {
+			"LowQualByDepth": "QD < 2.0",
+			"FSStrandBias": "FS > 60.0",
+			"LowMappingQuality": "MQ < 40.0",
+			"LowMappingQualityRankSum": "MQRankSum < -3.0",
+			"LowreadPosRankSum": "ReadPosRankSum < -4.0",
+			"SORStrandBias": "SOR > 3.0",
+			"LowCoverage": "DP < " + LowCoverage,
+		}
 
 		String outputPath
 	}
